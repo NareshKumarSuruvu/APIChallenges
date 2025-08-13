@@ -208,11 +208,11 @@ def create_order(
             raise HTTPException(status_code=404, detail="Product not found")
 
         # 2. Check stock availability
-        if product.quantity < order_in.quantity:
+        if product.stock < order_in.quantity:
             raise HTTPException(status_code=400, detail="Not enough stock available")
 
         # 3. Reduce product stock
-        product.quantity -= order_in.quantity
+        product.stock -= order_in.quantity
         session.add(product)  # Mark product as updated
 
         # 4. Create the order
