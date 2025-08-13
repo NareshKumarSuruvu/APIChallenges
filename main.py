@@ -30,6 +30,10 @@ engine = create_engine(DATABASE_URL, echo=True)
 def on_startup():
     SQLModel.metadata.create_all(engine) 
 
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Product and Order API! Please register or login get your api key then authorize and use the apis"}
+
 @app.post("/createUser")
 def create_user(user: UserCreate):
     user_db = User.from_orm(user)
